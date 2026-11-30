@@ -112,6 +112,7 @@ public class PlayerShoot : MonoBehaviour
 
     public void EquipPistol()
     {
+        gunAnimator.SetTrigger("equipPistol");
         bulletObj = standardBulletPrefab;
         flareEnabled = true;
         cooldown = 0.5f;
@@ -130,6 +131,7 @@ public class PlayerShoot : MonoBehaviour
     
     public void EquipShotgun()
     {
+        gunAnimator.SetTrigger("equipShotgun");
         bulletObj = shotgunBulletPrefab;
         flareEnabled = false;
         cooldown = 1f;

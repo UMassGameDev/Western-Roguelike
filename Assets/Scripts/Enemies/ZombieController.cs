@@ -23,7 +23,7 @@ public class ZombieController : MonoBehaviour
     private float persistentRadius = 20f;
 
     private Rigidbody2D zombieRB;
-    private Transform rotatedPart; // Components of the enemy that get rotated with the enemy as it turns
+    private Animator zombieAnimator;
     private Transform target; // The player is the zombie's target and this gets assigned automatically
 
     private Pathfinder pathfinder; // Alternative implementation: each ZombieController could use its own pathfinder object
@@ -42,9 +42,9 @@ public class ZombieController : MonoBehaviour
     {
         // Assign self rigidbody
         zombieRB = GetComponent<Rigidbody2D>();
-
-        // Assign the part of the enemy that gets rotated with the enemy as it turns
-        rotatedPart = transform.Find("Will Rotate");
+        
+        // Assign self animator
+        zombieAnimator = GetComponent<Animator>();
 
         // Assigns playerObj to target automatically
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
@@ -140,8 +140,17 @@ public class ZombieController : MonoBehaviour
             zombieRB.MovePosition(Vector2.MoveTowards(zombieRB.position, destination, moveSpeed * Time.fixedDeltaTime));
 
             // Face the target
-            float angle = CalculateAngle(targetDirection);
-            rotatedPart.rotation = RotateBy(angle);
+            // TODO: This might look better if it faced the direction it moves instead of being always toward the player
+            if (Mathf.Abs(targetDirection.x) > Mathf.Abs(targetDirection.y))
+            {
+                zombieAnimator.SetInteger("x", Mathf.RoundToInt(Mathf.Sign(targetDirection.x)));
+                zombieAnimator.SetInteger("y", 0);
+            }
+            else
+            {
+                zombieAnimator.SetInteger("x", 0);
+                zombieAnimator.SetInteger("y", Mathf.RoundToInt(Mathf.Sign(targetDirection.y)));
+            }
         }
     }
     
