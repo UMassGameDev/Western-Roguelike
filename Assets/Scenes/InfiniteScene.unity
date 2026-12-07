@@ -2846,7 +2846,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7267738376685782560, guid: f9e6328026d43a649a47cf4284ba67db, type: 3}
       propertyPath: orthographic size
-      value: 10.765625
+      value: 5.625
       objectReference: {fileID: 0}
     - target: {fileID: 8473661887616840066, guid: f9e6328026d43a649a47cf4284ba67db, type: 3}
       propertyPath: m_LocalPosition.x

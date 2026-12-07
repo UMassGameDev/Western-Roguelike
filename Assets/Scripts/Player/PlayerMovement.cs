@@ -9,6 +9,14 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField, Tooltip("Move Speed multiplier applied when the player is touching a cactus.")]
     private float cactusDebuff = 0.5f;
 
+    [Header("Audio")]
+    [SerializeField, Tooltip("The sound that is played when the player walks.")]
+    AudioClip stepSound;
+    [SerializeField, Tooltip("Where <stepSound> is played.")]
+    AudioSource audioSource;
+    [SerializeField, Tooltip("How often <stepSound> is played.")]
+    float stepPeriod;
+
     private Rigidbody2D playerRB;
     private Vector3 moveDir;
     private Animator playerAnimator;
@@ -18,6 +26,8 @@ public class PlayerMovement : MonoBehaviour
 
     // The player is slowed down when colliding with a cactus
     private bool onCactus = false;
+
+    private float timeUntilNextStep = 0f;
 
     // Gets the <playerRB>:
     void Awake()
@@ -49,10 +59,18 @@ public class PlayerMovement : MonoBehaviour
         if (moveDir.x == 0 && moveDir.y == 0)
         {
             playerAnimator.SetBool("isIdle", true);
+            timeUntilNextStep = 0f;
         }
         else
         {
             playerAnimator.SetBool("isIdle", false);
+            
+            timeUntilNextStep -= Time.deltaTime;
+            if (timeUntilNextStep <= 0)
+            {
+                audioSource.PlayOneShot(stepSound, 0.05f);
+                timeUntilNextStep = stepPeriod;
+            }
         }
 
         // Check for overlap with cacti to update onCactus variable

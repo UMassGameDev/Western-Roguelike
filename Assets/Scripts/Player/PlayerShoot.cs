@@ -22,6 +22,8 @@ public class PlayerShoot : MonoBehaviour
 {
     [SerializeField, Tooltip("Where the bullet is spawned.")]
     Transform muzzle;
+    [SerializeField, Tooltip("The animator that controls gun animations.")]
+    Animator gunAnimator;
 
     // Editor variables:
     [Header("Default weapon")]
@@ -45,8 +47,6 @@ public class PlayerShoot : MonoBehaviour
     AudioClip shootSound;
     [SerializeField, Tooltip("Where <shootSound> is played.")]
     AudioSource audioSource;
-    [SerializeField, Tooltip("The animator that controls gun animations.")]
-    Animator gunAnimator;
 
     [Header("Resources")]
     [SerializeField, Tooltip("The standard bullet prefab.")]
