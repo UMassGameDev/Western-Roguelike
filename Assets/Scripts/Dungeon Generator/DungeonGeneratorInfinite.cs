@@ -47,8 +47,8 @@ public class DungeonGeneratorInfinite : MonoBehaviour
     private TileBase floorTile;
 
     [Header("Prefabs:")]
-    [SerializeField, Tooltip("Prefab for cacti.")]
-    private GameObject cactusPrefab;
+    [SerializeField, Tooltip("List of cacti prefabs.")]
+    private List<GameObject> cactusPrefabs;
     [SerializeField, Tooltip("List of enemy prefabs. Currently, all enemies are part of the world generation (don't spawn naturally).")]
     private List<GameObject> enemyPrefabs;
 
@@ -99,11 +99,25 @@ public class DungeonGeneratorInfinite : MonoBehaviour
                         // The percentage of cactus generated per tile depends on the biome
                         if (GetBiome(x, y) == 0 && GetRandomNoise2(x, y) < plainsBiomeCactusPercentage)
                         {
-                            Instantiate(cactusPrefab, new UnityEngine.Vector3(x + 0.5f, y + 0.5f, -0.5f), UnityEngine.Quaternion.identity);
+                            // Pick random cactus type to spawn
+                            for (int i = 0; i < cactusPrefabs.Count; i++)
+                            {
+                                if (GetRandomNoise2(x, y) < plainsBiomeCactusPercentage / cactusPrefabs.Count * (i + 1)) {
+                                    Instantiate(cactusPrefabs[i], new UnityEngine.Vector3(x + 0.5f, y + 0.5f, -0.5f), UnityEngine.Quaternion.identity);
+                                    break;
+                                }
+                            }
                         }
                         else if (GetBiome(x, y) == 2 && GetRandomNoise2(x, y) < cactusBiomeCactusPercentage)
                         {
-                            Instantiate(cactusPrefab, new UnityEngine.Vector3(x + 0.5f, y + 0.5f, -0.5f), UnityEngine.Quaternion.identity);
+                            // Pick random cactus type to spawn
+                            for (int i = 0; i < cactusPrefabs.Count; i++)
+                            {
+                                if (GetRandomNoise2(x, y) < cactusBiomeCactusPercentage / cactusPrefabs.Count * (i + 1)) {
+                                    Instantiate(cactusPrefabs[i], new UnityEngine.Vector3(x + 0.5f, y + 0.5f, -0.5f), UnityEngine.Quaternion.identity);
+                                    break;
+                                }
+                            }
                         }
                     }
                 }

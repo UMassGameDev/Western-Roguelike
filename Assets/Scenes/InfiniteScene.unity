@@ -184,7 +184,10 @@ MonoBehaviour:
   floorTilemap: {fileID: 1797136888}
   wallTile: {fileID: 11400000, guid: 5f0f30681f681724e8c4345aafea9da8, type: 2}
   floorTile: {fileID: 11400000, guid: e611435992b3ce34d8d4acbee99e6ee3, type: 2}
-  cactusPrefab: {fileID: 6993609107519788527, guid: a8a3420f6b8d245429633a7f399afb36, type: 3}
+  cactusPrefabs:
+  - {fileID: 6993609107519788527, guid: 3a45df2681d8b514da9c877b892249ca, type: 3}
+  - {fileID: 6993609107519788527, guid: 63cc9ad7a8e2dde41afb1cf34d513f38, type: 3}
+  - {fileID: 6993609107519788527, guid: a8a3420f6b8d245429633a7f399afb36, type: 3}
   enemyPrefabs:
   - {fileID: 5813641010066698784, guid: 43f174cfe77b9b948b6e237a61f36cf4, type: 3}
   - {fileID: 5813641010066698784, guid: 7899b93e6aeba6f4486e3e7faba05746, type: 3}
@@ -2631,7 +2634,7 @@ MonoBehaviour:
   floorTilemap: {fileID: 1797136888}
   wallTile: {fileID: 11400000, guid: 5f0f30681f681724e8c4345aafea9da8, type: 2}
   floorTile: {fileID: 11400000, guid: e611435992b3ce34d8d4acbee99e6ee3, type: 2}
-  cactusPrefab: {fileID: 6993609107519788527, guid: a8a3420f6b8d245429633a7f399afb36, type: 3}
+  cactusPrefabs: []
   enemyPrefabs: []
   spawnAreaRadius: 7
   roomDensity: 0.05
