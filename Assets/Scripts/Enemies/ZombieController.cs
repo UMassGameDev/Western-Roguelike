@@ -35,6 +35,7 @@ public class ZombieController : MonoBehaviour
 
     private bool lineOfSight = false;
     private bool targetDetected = false;
+    private bool defeated = false;
 
     private List<Vector2Int> path;
 
@@ -66,6 +67,9 @@ public class ZombieController : MonoBehaviour
 
     void Update()
     {
+        // If the zombie has already been defeated, don't do anything
+        if (defeated) return;
+
         // Direction and distance to target
         Vector2 targetDirection = ((Vector2)target.position - zombieRB.position).normalized;
         float targetDistance = Vector2.Distance(zombieRB.position, target.position);
@@ -95,6 +99,9 @@ public class ZombieController : MonoBehaviour
 
     void FixedUpdate()
     {
+        // If the zombie has already been defeated, don't do anything
+        if (defeated) return;
+
         // If no target, don't do anything
         if (target == null) return;
 
@@ -152,6 +159,18 @@ public class ZombieController : MonoBehaviour
                 zombieAnimator.SetInteger("y", Mathf.RoundToInt(Mathf.Sign(targetDirection.y)));
             }
         }
+    }
+
+    // This function is called when the zombie is defeated
+    public void Defeated()
+    {
+        // Stop the zombieController logic
+        defeated = true;
+        // Activate the zombie defeated animation
+        zombieAnimator.SetBool("defeated", true);
+        // Make the inanimate zombie harmless and remove collision
+        GameObject.Destroy(GetComponentInChildren<DamageZone>());
+        GameObject.Destroy(GetComponent<Collider2D>());
     }
     
     //~(Helper Methods)~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -257,9 +257,9 @@ MonoBehaviour:
   OnDeath:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2411512421995923596}
-        m_TargetAssemblyTypeName: EnemyHealth, Assembly-CSharp
-        m_MethodName: Destroy
+      - m_Target: {fileID: 4474598033443907787}
+        m_TargetAssemblyTypeName: ZombieController, Assembly-CSharp
+        m_MethodName: Defeated
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

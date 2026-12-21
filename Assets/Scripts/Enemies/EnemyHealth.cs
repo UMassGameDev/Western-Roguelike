@@ -85,6 +85,9 @@ public class EnemyHealth : MonoBehaviour
         // Update the player's score
         score.AddScore(points);
 
+        // The enemy's health bar goes away once the enemy dies
+        SetHealthVisible(false);
+
         // Invokes all functions attached to the OnDeath event.
         // If you want to attach functions to the OnDeath event, do it in the Unity Inspector.
         OnDeath.Invoke();
