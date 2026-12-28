@@ -139,12 +139,45 @@ public class ZombieController : MonoBehaviour
                 destination = target.position;
             }
         }
-        
+
+        // Move away from nearby enemies by setting the direction to a sum of vectors
+        // One vector toward the destination
+        // One vector pointing away from each nearby enemy with a higher priority
+        // Detect nearby enemies
+        Collider2D[] nearbyEnemies = Physics2D.OverlapCircleAll(zombieRB.position, 1f, LayerMask.GetMask("Enemy"));
+        // Initialize sum with the vector that points toward the destination
+        Vector2 vectorSum = (Vector2)destination - zombieRB.position;
+        // Maximum magnitude of 1
+        if (vectorSum.magnitude > 1)
+        {
+            vectorSum = vectorSum.normalized;
+        }
+        // Add a vector that points away from each nearby enemy
+        foreach (Collider2D enemy in nearbyEnemies)
+        {
+            // Only get out of the way from higher priority enemies
+            // Priority is determined by .GetEntityId()
+            if (enemy.gameObject.GetEntityId() > gameObject.GetEntityId())
+            {
+                // Create the vector that points away from the enemy
+                Vector2 awayVector = zombieRB.position - (Vector2)enemy.transform.position;
+                // Maximum magnitude of 1
+                if (awayVector.magnitude > 1)
+                {
+                    awayVector = awayVector.normalized;
+                }
+                // The closer the enemies are to each other, the more they are repelled
+                awayVector = awayVector.normalized * (1 - awayVector.magnitude);
+                // Add the vector to the sum
+                vectorSum += awayVector; 
+            }
+        }
+
         // Move and face the target if the target is detected
         if (targetDetected)
         {
             // Move
-            zombieRB.MovePosition(Vector2.MoveTowards(zombieRB.position, destination, moveSpeed * Time.fixedDeltaTime));
+            zombieRB.MovePosition(Vector2.MoveTowards(zombieRB.position, zombieRB.position + vectorSum, moveSpeed * Time.fixedDeltaTime));
 
             // Face the target
             // TODO: This might look better if it faced the direction it moves instead of being always toward the player

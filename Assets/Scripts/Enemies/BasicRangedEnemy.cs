@@ -177,11 +177,14 @@ public class BasicRangedEnemy : MonoBehaviour
             path = pathfinder.FindPath(new Vector2Int(Convert.ToInt32(enemyRB.position.x - 0.5f), Convert.ToInt32(enemyRB.position.y - 0.5f)), new Vector2Int(Convert.ToInt32(target.position.x - 0.5f), Convert.ToInt32(target.position.y - 0.5f)), wallTilemap);
         }
 
+        // The default direction is to not move
+        Vector2 destination = enemyRB.position;
+
         // Move toward the target if the target is detected and the enemy is too far from the target
         if (targetDetected && targetDistance > farRange)
         {
-            // The default direction to move in is directly toward the player
-            Vector2 destination = target.position;
+            // If a path cannot be fonud, move directly toward the player
+            destination = target.position;
 
             // If a path is found, move along the path
             if (path != null && path.Count > 0)
@@ -195,10 +198,43 @@ public class BasicRangedEnemy : MonoBehaviour
                     destination = (Vector2)path[1] + new Vector2(0.5f, 0.5f);
                 }
             }
-
-            // Move
-            enemyRB.MovePosition(Vector2.MoveTowards(enemyRB.position, destination, moveSpeed * Time.fixedDeltaTime));
         }
+
+        // Move away from nearby enemies by setting the direction to a sum of vectors
+        // One vector toward the destination
+        // One vector pointing away from each nearby enemy with a higher priority
+        // Detect nearby enemies
+        Collider2D[] nearbyEnemies = Physics2D.OverlapCircleAll(enemyRB.position, 1f, LayerMask.GetMask("Enemy"));
+        // Initialize sum with the vector that points toward the destination
+        Vector2 vectorSum = (Vector2)destination - enemyRB.position;
+        // Maximum magnitude of 1
+        if (vectorSum.magnitude > 1)
+        {
+            vectorSum = vectorSum.normalized;
+        }
+        // Add a vector that points away from each nearby enemy
+        foreach (Collider2D enemy in nearbyEnemies)
+        {
+            // Only get out of the way from higher priority enemies
+            // Priority is determined by .GetEntityId()
+            if (enemy.gameObject.GetEntityId() > gameObject.GetEntityId())
+            {
+                // Create the vector that points away from the enemy
+                Vector2 awayVector = enemyRB.position - (Vector2)enemy.transform.position;
+                // Maximum magnitude of 1
+                if (awayVector.magnitude > 1)
+                {
+                    awayVector = awayVector.normalized;
+                }
+                // The closer the enemies are to each other, the more they are repelled
+                awayVector = awayVector.normalized * (1 - awayVector.magnitude);
+                // Add the vector to the sum
+                vectorSum += awayVector; 
+            }
+        }
+
+        // Move
+        enemyRB.MovePosition(Vector2.MoveTowards(enemyRB.position, enemyRB.position + vectorSum, moveSpeed * Time.fixedDeltaTime));
 
         // Move away from the target if the following 3 conditions are true:
         // - There is a valid line of sight
